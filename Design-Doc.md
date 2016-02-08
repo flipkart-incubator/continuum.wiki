@@ -20,15 +20,15 @@ Ingestion services are meant to reliably store data into all storage layers (str
 
 ### Checkpoint Services
 Hooks into ingestion services and checkpoint data. Any two consecutive checkpoints define a bucket. Different storage tier will have different checkpoints but will strictly maintain a relationship between checkpoints as shown below:
-<img src="https://github.com/flipkart-incubator/continuum/blob/master/docs/images/design-checkpoint.jpg" width=1080 height=337 />
+<img src="https://github.com/flipkart-incubator/continuum/blob/master/docs/images/design-checkpoint.jpg" width=1080 height=340 />
 * S<sub>i</sub> is the checkpoint for Stream storage
 * B<sub>j</sub> is the checkpoint for Batch storage
 * B<sub>Si</sub> and B<sub>Bi</sub> are buckets for Stream and Batch Storage respectively
 
 The checkpointing system should enforce following constraints:
-* A bucket defined by 2 checkpoints within various tiers are ''mappable'' and that any bucket in one tier can only be associated to only and only one bucket in another tier
+* A bucket (defined by 2 consecutive checkpoints) within various tiers are ''mappable'' and that any bucket in one tier can only be associated to only and only one bucket in another tier (many to one mapping)
 * The checkpoints are strictly ordered
-Checkpointing will also collect metadata and stats for the buckets such as min(event-time) and max(event-time), num messages etc. This information can be used to build incremental joins with higher correctness.
+Checkpointing will also collect metadata and stats for the buckets - such as min(event-time) and max(event-time), num messages etc. This information can be used to build incremental joins with higher correctness.
 ``<TODO>`` define the concept of watermarking as described in Google's millwheel paper.
 
 ### Tiering Services
