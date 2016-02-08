@@ -24,6 +24,7 @@ Hooks into ingestion services and checkpoint data. Any two consecutive checkpoin
 * S<sub>i</sub> is the checkpoint for Stream storage
 * B<sub>j</sub> is the checkpoint for Batch storage
 * B<sub>Si</sub> and B<sub>Bi</sub> are buckets for Stream and Batch Storage respectively
+
 The checkpointing system should enforce following constraints:
 * A bucket defined by 2 checkpoints within various tiers are ''mappable'' and that any bucket in one tier can only be associated to only and only one bucket in another tier
 * The checkpoints are strictly ordered
