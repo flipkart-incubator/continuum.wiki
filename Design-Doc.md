@@ -32,13 +32,20 @@ Checkpointing will also collect metadata and stats for the buckets - such as min
 ``<TODO>`` define the concept of watermarking as described in Google's millwheel paper.
 
 ### Tiering Services
-Connects different storage systems together into tiers according to age of data. Note that a single storage system can be used to store data for multiple tiers. Tiering service is uses ingestion and checkpoint services to reliably move data between storages.
+Connects different storage systems together into tiers according to age of data and space requirements. Note that a single storage system can be used to store data for multiple tiers. Tiering is required to 
+* minimise resource utilisation in a resource constrained data store
+* port data to a datastore more efficient/suitable for a particular type of processing
+* copy data over to backup/archive stores
+
+Tiering should maintain the checkpoint boundaries in different tiers such that the data can be selectively moved between tiers (in case of recovery) efficiently. Note that, a datum can reside in multiple tiers at any given point in time.
 
 ### Data Access API
-Provides an iterator API over a collection - a collection can be an infinite list (equivalent of a stream) or a bounded list (equivalent of a bucket/set of data). It provides API to iterate/query collections as well.
+Provides API to iterate over data from a bucket (in a data store) - iterator of iterators. Algorithmically, client start an iterator over buckets of a store. Each bucket iterator than provides a new iterator to iterate over bucket data. In practice, this layer provides integration with multiple compute paradigms such as storm, map-reduce, hive etc. An example: for a map-reduce compute, orchestrator such as Oozie uses the Bucket Iterator to iterate over available bucket and spawn map-reduce jobs for the files belonging to each bucket (Data Access integrations provide meta data to access bucket data file locations). In a storm compute, spouts will iterate over buckets (each kafka partition is an independent stream for all practical purposes) and read stream data for each bucket to bolts.
 
 ### Data Recorder API
 Library to ingest data into data bus. It is a primary interface to ingestion service.
+Provides API to ingest event stream and entity changes.
 
 ### Meta Data API
-A set of getters to get meta data such as checkpoints, bucket stats etc
+A set of getters to get meta data such as checkpoints, bucket stats etc.
+
