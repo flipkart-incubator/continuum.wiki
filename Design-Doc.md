@@ -39,6 +39,11 @@ Connects different storage systems together into tiers according to age of data 
 
 Tiering should maintain the checkpoint boundaries in different tiers such that the data can be selectively moved between tiers (in case of recovery) efficiently. Note that, a datum can reside in multiple tiers at any given point in time.
 
+Note:
+* A process requiring a larger data may be scheduled in a batch system (like Map-Reduce) and hence the data needs to be present in a batch store (HDFS).
+* A process may be scheduled in a stream processing layer but the need to re-run data which has been aged and moved to next tier. 
+In both cases, tiering service should help make data accessible in compatible store. Or enable Data Access API to provide a uniform interface to access data across data storage tech.
+
 ### Data Access API
 Provides API to iterate over data from a bucket (in a data store) - iterator of iterators. Algorithmically, client start an iterator over buckets of a store. Each bucket iterator than provides a new iterator to iterate over bucket data. In practice, this layer provides integration with multiple compute paradigms such as storm, map-reduce, hive etc. An example: for a map-reduce compute, orchestrator such as Oozie uses the Bucket Iterator to iterate over available bucket and spawn map-reduce jobs for the files belonging to each bucket (Data Access integrations provide meta data to access bucket data file locations). In a storm compute, spouts will iterate over buckets (each kafka partition is an independent stream for all practical purposes) and read stream data for each bucket to bolts.
 
@@ -49,3 +54,5 @@ Provides API to ingest event stream and entity changes.
 ### Meta Data API
 A set of getters to get meta data such as checkpoints, bucket stats etc.
 
+## Processing Layer
+As with Storage layer, there are multiple compute alternatives for streaming and batch compute. With varying 
