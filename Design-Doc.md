@@ -54,5 +54,11 @@ Provides API to ingest event stream and entity changes.
 ### Meta Data API
 A set of getters to get meta data such as checkpoints, bucket stats etc.
 
-## Processing Layer
-As with Storage layer, there are multiple compute alternatives for streaming and batch compute. With varying 
+## [WIP] Processing Layer
+Processing Layer has to take care of the following concerns:
+* **State** Consumer state; Execution Orchestration State (which execution instance and low watermarks in case of chained execution)
+* Join
+* Output and Query
+* Compute Abstraction
+
+As with Storage layer, there are multiple compute alternatives for streaming and batch compute. 
